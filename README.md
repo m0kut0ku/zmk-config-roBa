@@ -20,7 +20,7 @@ Windows・US配列・Microsoft IME向けのキーマップです。roBa v2、ト
 
 SpaceとEnterは元配列と同じ長押し兼用です。レイヤー長押しの判定時間は200 msで、長押しではSpace・Enter・IME切替を送りません。Backspaceは専用キーに戻しています。
 
-Zは短押しでZ、長押しでShiftです。Iは短押しでI、長押しでスクロールです。右下端はDeleteです。
+Zは短押しでZ、長押しでShiftです。Iは短押しでI、長押しでスクロールです。右下端は短押しでDelete、長押しでMOUSE（マウス）です。
 
 内側のキーは次の配置です。
 
@@ -92,7 +92,7 @@ IME OFFを長押しするとSYSです。
 
 ## トラックボール
 
-ボールを動かすとMOUSEが自動で有効になり、J／K／Lが左／中央／右クリックになります。停止後700 msで解除されます。文字入力後300 ms以内はMOUSEを新たに有効にしません。
+ボールを動かすとMOUSEが自動で有効になり、J／K／Lが左／中央／右クリックになります。右下端のDeleteを長押ししても手動でMOUSEに入れます。自動切替は停止後700 msで解除され、文字入力後300 ms以内はMOUSEを新たに有効にしません。
 
 自動切替は従来どおりZMK標準の[Temporary Layer Input Processor](https://v0-3-branch.zmk.dev/docs/keymaps/input-processors/temp-layer)を使います。ドライバー側の`automouse-layer`は0で無効にしています。
 

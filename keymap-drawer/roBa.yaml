@@ -43,7 +43,7 @@ layers:
   - {t: IME ON, h: NAV}
   - BACKSPACE
   - {t: ENTER, h: FN}
-  - DEL
+  - {t: DEL, h: MOUSE}
   MOUSE:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -87,7 +87,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   FN:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
