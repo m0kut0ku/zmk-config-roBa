@@ -56,24 +56,6 @@
             key-positions = <12 13>;
             layers = <BASE>;
         };
-
-        ime_off {
-            bindings = <&kp LANG2>;
-            key-positions = <11 10>;
-            layers = <BASE>;
-        };
-
-        double_quotation {
-            bindings = <&kp DQT>;
-            key-positions = <20 21>;
-            layers = <BASE>;
-        };
-
-        eq {
-            bindings = <&kp EQUAL>;
-            key-positions = <24 25>;
-            layers = <BASE>;
-        };
     };
 
     keymap {
