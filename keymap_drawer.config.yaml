@@ -5,4 +5,6 @@ parse_config:
     "&mkp MB1": Left Click
     "&mkp MB2": Right Click
     "&mkp MB3": Middle Click
+    "&mkp MB4": Back
+    "&mkp MB5": Forward
     "&bootloader": Bootloader

@@ -36,8 +36,8 @@
 
 &zip_temp_layer {
     require-prior-idle-ms = <300>;
-    // I/スクロール、J/K/Lクリック、Z/Shift、Ctrl/Win/Alt。
-    excluded-positions = <7 18 19 20 22 34 35 36>;
+    // U/O戻る・進む、I/スクロール、J/K/Lクリック、Z/Shift、Ctrl/Win/Alt。
+    excluded-positions = <6 7 8 18 19 20 22 34 35 36>;
 };
 
 / {
@@ -74,7 +74,7 @@
         mouse_layer {
             display-name = "MOUSE";
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans    &trans    &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &mkp MB4  &trans    &mkp MB5  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans    &trans    &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                &trans
