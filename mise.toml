@@ -1,2 +1,47 @@
 [tools]
 "pipx:keymap-drawer" = "latest"
+
+[tasks.draw]
+description = "config/roBa.keymap から keymap-drawer の YAML と SVG を生成する"
+run = [
+  "keymap -c keymap_drawer.config.yaml parse -z config/roBa.keymap -o keymap-drawer/roBa.yaml",
+  "keymap -c keymap_drawer.config.yaml draw -j config/roBa.json keymap-drawer/roBa.yaml -o keymap-drawer/roBa.svg",
+]
+
+[tasks.build]
+description = "Docker で左右・初期化用 UF2 ファームウェアをローカルビルドする"
+run = """
+mkdir -p .build/zmk/config firmware
+cp -R config/. .build/zmk/config/
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --env XDG_CACHE_HOME=/work/.cache \
+  --env ZEPHYR_BASE=/work/zephyr \
+  --env Zephyr_DIR=/work/zephyr/share/zephyr-package/cmake \
+  --volume "$PWD:/config:ro" \
+  --volume "$PWD/.build/zmk:/work" \
+  --volume "$PWD/firmware:/out" \
+  --workdir /work \
+  zmkfirmware/zmk-build-arm:stable sh -eu -c '
+    if [ ! -d .west ]; then
+      west init -l config
+    fi
+    west update --fetch-opt=--filter=tree:0
+
+    west build -p always -s zmk/app -d build/right \
+      -b seeeduino_xiao_ble -S studio-rpc-usb-uart -- \
+      -DZMK_CONFIG=/work/config -DZMK_EXTRA_MODULES=/config -DSHIELD=roBa_R
+    cp build/right/zephyr/zmk.uf2 /out/roBa_R-seeeduino_xiao_ble-zmk.uf2
+
+    west build -p always -s zmk/app -d build/left \
+      -b seeeduino_xiao_ble -- \
+      -DZMK_CONFIG=/work/config -DZMK_EXTRA_MODULES=/config -DSHIELD=roBa_L
+    cp build/left/zephyr/zmk.uf2 /out/roBa_L-seeeduino_xiao_ble-zmk.uf2
+
+    west build -p always -s zmk/app -d build/reset \
+      -b seeeduino_xiao_ble -- \
+      -DZMK_CONFIG=/work/config -DZMK_EXTRA_MODULES=/config -DSHIELD=settings_reset
+    cp build/reset/zephyr/zmk.uf2 /out/settings_reset-seeeduino_xiao_ble-zmk.uf2
+    west manifest --freeze --active-only > /out/west-manifest.yml
+  '
+"""

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "keymap-ai": {
+      "commit": "c8e54351cf031fbd3059f76c184e4fb50644569e",
+      "computedHash": "b773b794918b4e044a9247db432f7831406a6b4db401403a185ad6fb524b1ffa",
+      "skillPath": "skills/keymap-ai/SKILL.md",
+      "source": "johncattrall/keymap-ai",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

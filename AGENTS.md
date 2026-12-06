@@ -20,7 +20,8 @@
   - `roBa_L.conf`: `CONFIG_EC11=n` など
 - `build.yaml`: GitHub Actions のビルドマトリクス（`roBa_R` に `studio-rpc-usb-uart` スニペット付き、`roBa_L`、`settings_reset`）
 - `keymap_drawer.config.yaml`: `keymap-drawer` 用の表示ラベル変換設定（`LANG1`/`LANG2`/`&mkp`/`&bootloader` など）
-- `mise.toml`: ローカルツール管理（`pipx:keymap-drawer`）
+- `mise.toml`: ローカルツール管理（`pipx:keymap-drawer`）およびタスク定義（`draw` / `build`）
+- `.agents/skills/`: AI エージェント向けスキル（汎用 ZMK 知識 `keymap-ai`、`roBa` 固有の物理位置番号・編集手順 `roba-keymap`）
 - `README.md`: キーマップの仕様・操作説明
 - `docs/build.md`: GitHub Actions およびローカル Docker でのビルド手順
 - `.build/` / `firmware/`: ローカルビルド用キャッシュ・成果物（`.gitignore` 対象のためコミットしない）
@@ -43,9 +44,8 @@
 - **ドキュメント・キーマップ図の同期**:
   - `config/roBa.keymap` のキー配置・コンボ・レイヤー挙動を変更したら、`README.md` の該当説明・表も同時に更新する
   - 新しい特殊バインディングを追加した場合は `keymap_drawer.config.yaml` の更新要否も確認する
-  - レイアウトを変更したら `mise` 経由で `keymap` コマンドを実行し、`keymap-drawer/roBa.yaml` と `keymap-drawer/roBa.svg` も同時に更新する:
-    - `~/.local/bin/mise exec -- keymap -c keymap_drawer.config.yaml parse -z config/roBa.keymap -o keymap-drawer/roBa.yaml`
-    - `~/.local/bin/mise exec -- keymap -c keymap_drawer.config.yaml draw -j config/roBa.json keymap-drawer/roBa.yaml -o keymap-drawer/roBa.svg`
+  - レイアウトを変更したら `mise` タスクを実行し、`keymap-drawer/roBa.yaml` と `keymap-drawer/roBa.svg` も同時に更新する:
+    - `~/.local/bin/mise run draw`
 - **Kconfig・ハードウェア設定（`.conf` / `.dtsi` / `.overlay`）の変更**:
   - Kconfig 設定（`CONFIG_*`）は `boards/shields/roBa/roBa_R.conf`（右側）と `roBa_L.conf`（左側）で管理されている
   - トラックボールや ZMK Studio など右側固有の設定は `roBa_R.conf` のみ、BLE 出力やスリープなど左右共通で効かせたい設定は**両方の `.conf`** を更新する
@@ -55,7 +55,7 @@
   - `docs/research/` 等に作業メモや未追跡ファイルが残っている場合があるため、`git add -A` ではなく変更ファイルを明示してステージングする
 - **ビルド・検証方法**:
   - **GitHub Actions**: `.github/workflows/build.yml` により `push` / `pull_request` / `workflow_dispatch` でビルドされる
-  - **ローカル Docker**: `docs/build.md` のコマンド（`ZMK_EXTRA_MODULES` 方式）でビルド可能
+  - **ローカル Docker**: `~/.local/bin/mise run build`（または `docs/build.md` のコマンド）でビルド可能
 - **ユーザーへの案内事項**:
   - 通常のキーマップ変更や `roBa_R.conf` のみの変更であれば右側（`roBa_R-seeeduino_xiao_ble-zmk.uf2`）のみ書き換えればよい
   - `roBa_L.conf` や左右共通のハードウェア・Kconfig 設定を変更した場合は、変更対象に応じて左側（`roBa_L`）または左右両方の UF2 を書き換えるよう案内する
